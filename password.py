@@ -1,4 +1,7 @@
-#l'utilisateur rentre un mot de passe :
+#1ERE PARTIE : ENTRÉE MOT DE PASSE ET VERIFICATION
+
+
+#L'utilisateur rentre un mot de passe :
 password = input("Veuillez entrer votre mot de passe :")
 
 #Réalisation des vérifications sur le mot de passe entré :
@@ -37,6 +40,24 @@ while len(checking()) !=0 :
 #On affiche un message de validation si le code est bon
 if len(checking())==0 :
     print("Le mot de passe est correct !")
+
+
+#2E PARTIE : ON CRYPTE LE MOT DE PASSE
+
+#On importe la bibiliothèque hashlib :
+import hashlib
+
+#On hache le mot de passe avec SHA-256 :
+password_hashed = hashlib.sha256(password.encode())
+
+#Pour rendre le resultat du hachage lisible on utiliser .hexadigest() :
+print("Le mot de passe haché est : ", password_hashed.hexdigest())
+
+
+#3E PARTIE : STOCKAGE DU MOT DE PASSE DANS JSON
+
+
+
 
 
 
