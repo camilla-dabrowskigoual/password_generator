@@ -6,6 +6,12 @@ Ce projet réalisé en Python permet de vérifier la validité d'un mot de passe
 
 L'objectif est également d'éviter l'enregistrement de mots de passe identiques.
 
+## 🔗 Lien du projet
+
+Le code source du projet est disponible sur GitHub :
+
+[Password Generator](https://github.com/camilla-dabrowskigoual/password_generator)
+
 ## ⚙️ Fonctionnalités
 
 - Saisie d'un mot de passe par l'utilisateur.
