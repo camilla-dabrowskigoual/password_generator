@@ -54,7 +54,7 @@ password_hashed = hashlib.sha256(password.encode())
 print("Le mot de passe haché est : ", password_hashed.hexdigest())
 
 
-#3E PARTIE : STOCKAGE DU MOT DE PASSE HACHÉ DANS JSON
+#3E et 4E PARTIE : STOCKAGE DU MOT DE PASSE HACHÉ DANS JSON ET VERIFICATION DE SON EXISTENCE
 
 #On importe la bibliothèque JSON :
 import json
@@ -69,23 +69,28 @@ fichier = open("all_passwords.json", "r")
 a = json.load(fichier)
 
 #On ferme le fichier :
-fichier.close
-
-#On ajoute un nouveau mot de passe à la liste des mots de passe existants :
-a.append(password_json)
-
-#on ouvre le fichier all_passwords.json en mode écriture :
-fichier = open("all_passwords.json", "w")
-
-#on enregsitre notre liste de tous les mots de passe avec celui qu'on a ajouté dans le fichier all_passwords.json :
-json.dump(a, fichier) #a = ce que'on veut enresgistrer, fichier = où on veut enregistrer.
-
-#on ferme le fichier all_passwords.json :
 fichier.close()
 
+if password_json in a :
+    print("Ce mot de passe existe déjà")
+else :
+    #On ajoute un nouveau mot de passe à la liste des mots de passe existants :
+    a.append(password_json)
+
+    #on ouvre le fichier all_passwords.json en mode écriture :
+    fichier = open("all_passwords.json", "w")
+
+    #on enregsitre notre liste de tous les mots de passe avec celui qu'on a ajouté dans le fichier all_passwords.json :
+    json.dump(a, fichier) #a = ce que'on veut enresgistrer, fichier = où on veut enregistrer.
+
+    #on ferme le fichier all_passwords.json :
+    fichier.close()
+
+    print("Le mot de passe a bien été enregistré !")
 
 
-#4E PARTIE : COMPARAISON DES MOTS DE PASSE
+
+
 
 
 
