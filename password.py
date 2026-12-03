@@ -54,7 +54,38 @@ password_hashed = hashlib.sha256(password.encode())
 print("Le mot de passe haché est : ", password_hashed.hexdigest())
 
 
-#3E PARTIE : STOCKAGE DU MOT DE PASSE DANS JSON
+#3E PARTIE : STOCKAGE DU MOT DE PASSE HACHÉ DANS JSON
+
+#On importe la bibliothèque JSON :
+import json
+
+#On récupère le mot de passe hashé et lisible (car JSON utilise du texte lisible) :
+password_json = password_hashed.hexdigest()
+
+#On a crée manuellement un fichier all_passwords.json sur VScode, on l'ouvre en mode lecture (r) :
+fichier = open("all_passwords.json", "r")
+
+#On récupère les mots de passe qu'il y a dans le fichier all_passwords.json qu'on a ouvert en mode lecture :
+a = json.load(fichier)
+
+#On ferme le fichier :
+fichier.close
+
+#On ajoute un nouveau mot de passe à la liste des mots de passe existants :
+a.append(password_json)
+
+#on ouvre le fichier all_passwords.json en mode écriture :
+fichier = open("all_passwords.json", "w")
+
+#on enregsitre notre liste de tous les mots de passe avec celui qu'on a ajouté dans le fichier all_passwords.json :
+json.dump(a, fichier) #a = ce que'on veut enresgistrer, fichier = où on veut enregistrer.
+
+#on ferme le fichier all_passwords.json :
+fichier.close()
+
+
+
+#4E PARTIE : COMPARAISON DES MOTS DE PASSE
 
 
 
