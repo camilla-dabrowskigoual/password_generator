@@ -71,7 +71,7 @@ def stock_and_check (password_json):
     #On a crée manuellement un fichier all_passwords.json sur VScode, on l'ouvre en mode lecture (r) :
     fichier = open("all_passwords.json", "r")
 
-    #On récupère les mots de passe qu'il y a dans le fichier all_passwords.json qu'on a ouvert en mode lecture :
+    #On récupère les mots de passe qu'il y a dans le fichier all_passwords.json qu'on a ouvert en mode lecture (json.load crée une copie de la liste) :
     a = json.load(fichier)
 
     #On ferme le fichier :
@@ -83,10 +83,10 @@ def stock_and_check (password_json):
         #On ajoute un nouveau mot de passe à la liste des mots de passe existants :
         a.append(password_json)
 
-        #on ouvre le fichier all_passwords.json en mode écriture :
+        #on ouvre le fichier all_passwords.json en mode écriture (le mode "w" permet d'effacer ce qu'il y a dans le fichier all_passwords) :
         fichier = open("all_passwords.json", "w")
 
-        #on enregistre notre liste de tous les mots de passe avec celui qu'on a ajouté dans le fichier all_passwords.json :
+        #on enregistre notre liste de tous les mots de passe avec celui qu'on a ajouté dans le fichier all_passwords.json (json.dump enregistre):
         json.dump(a, fichier) #a = ce que'on veut enregistrer, fichier = où on veut enregistrer.
 
         #on ferme le fichier all_passwords.json :
