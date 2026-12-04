@@ -80,8 +80,8 @@ else :
     #on ouvre le fichier all_passwords.json en mode écriture :
     fichier = open("all_passwords.json", "w")
 
-    #on enregsitre notre liste de tous les mots de passe avec celui qu'on a ajouté dans le fichier all_passwords.json :
-    json.dump(a, fichier) #a = ce que'on veut enresgistrer, fichier = où on veut enregistrer.
+    #on enregistre notre liste de tous les mots de passe avec celui qu'on a ajouté dans le fichier all_passwords.json :
+    json.dump(a, fichier) #a = ce que'on veut enregistrer, fichier = où on veut enregistrer.
 
     #on ferme le fichier all_passwords.json :
     fichier.close()
