@@ -6,7 +6,7 @@ password = input("Veuillez entrer votre mot de passe :")
 
 #Réalisation des vérifications sur le mot de passe entré :
 
-def checking() :
+def checking(password) :
     erreur=[]
 
     #On vérifie la longueur du mot de passe : au moins 8 caractères :
@@ -27,66 +27,76 @@ def checking() :
 
     #On vérifie que le mot de passe contient au moins un caractère spécial (!@#$%^&*) :
     if not ("!" in password or "@" in password or "#" in password or "$" in password or "%" in password or "^" in password or "&" in password or "*" in password):
-        erreur.append("une caractère spécial (!@#$%^&*)")
+        erreur.append("un caractère spécial (!@#$%^&*)")
 
     return(erreur)
 
 #Si le code est invalide : on fait une boucle
-while len(checking()) !=0 :
+while len(checking(password)) !=0 :
     print("Le mot de passe doit contenir encore au moins ", end= "")
-    print(*checking(), sep=", ")
+    print(*checking(password), sep=", ")
     password = input("Veuillez entrer votre mot de passe :")
 
 #On affiche un message de validation si le code est bon
-if len(checking())==0 :
+if len(checking(password))==0 :
     print("Le mot de passe est correct !")
 
 
-#2E PARTIE : ON CRYPTE LE MOT DE PASSE
+#2E PARTIE : ON HACHE LE MOT DE PASSE
 
-#On importe la bibiliothèque hashlib (pour pouvoir utiliser des fonctions comme sha256()):
-import hashlib  
+def hashing (password) :
 
-#On hache le mot de passe avec SHA-256 :
-password_hashed = hashlib.sha256(password.encode()) #On utilise encode() car password est une chaîne de caractères, sha256 ne peut pas traiter une chaîne de cractères seulement des octets donc on utilise encode() pour convertir le texte en octets.
+    #On importe la bibiliothèque hashlib (pour pouvoir utiliser des fonctions comme sha256()):
+    import hashlib  
 
-#Pour rendre le resultat du hachage lisible on utiliser .hexadigest() :
-print("Le mot de passe haché est : ", password_hashed.hexdigest())
+    #On hache le mot de passe avec SHA-256 :
+    password_hashed = hashlib.sha256(password.encode()) #On utilise encode() car password est une chaîne de caractères, sha256 ne peut pas traiter une chaîne de cractères seulement des octets donc on utilise encode() pour convertir le texte en octets.
+
+    #Pour rendre le resultat du hachage lisible on utiliser .hexdigest() :
+    password_json = password_hashed.hexdigest()
+    print("Le mot de passe haché est : ", password_json)
+
+    return(password_json)
+
+password_json = hashing(password)
 
 
 #3E et 4E PARTIE : STOCKAGE DU MOT DE PASSE HACHÉ DANS JSON ET VERIFICATION DE SON EXISTENCE
 
-#On importe la bibliothèque JSON :
-import json
+def stock_and_check (password_json):
 
-#On récupère le mot de passe hashé et lisible (car JSON utilise du texte lisible) :
-password_json = password_hashed.hexdigest()
+    #On importe la bibliothèque JSON :
+    import json
 
-#On a crée manuellement un fichier all_passwords.json sur VScode, on l'ouvre en mode lecture (r) :
-fichier = open("all_passwords.json", "r")
+    #On a crée manuellement un fichier all_passwords.json sur VScode, on l'ouvre en mode lecture (r) :
+    fichier = open("all_passwords.json", "r")
 
-#On récupère les mots de passe qu'il y a dans le fichier all_passwords.json qu'on a ouvert en mode lecture :
-a = json.load(fichier)
+    #On récupère les mots de passe qu'il y a dans le fichier all_passwords.json qu'on a ouvert en mode lecture :
+    a = json.load(fichier)
 
-#On ferme le fichier :
-fichier.close()
-
-if password_json in a :
-    print("Ce mot de passe existe déjà")
-else :
-    #On ajoute un nouveau mot de passe à la liste des mots de passe existants :
-    a.append(password_json)
-
-    #on ouvre le fichier all_passwords.json en mode écriture :
-    fichier = open("all_passwords.json", "w")
-
-    #on enregistre notre liste de tous les mots de passe avec celui qu'on a ajouté dans le fichier all_passwords.json :
-    json.dump(a, fichier) #a = ce que'on veut enregistrer, fichier = où on veut enregistrer.
-
-    #on ferme le fichier all_passwords.json :
+    #On ferme le fichier :
     fichier.close()
 
-    print("Le mot de passe a bien été enregistré !")
+    if password_json in a :
+        print("Ce mot de passe existe déjà")
+    else :
+        #On ajoute un nouveau mot de passe à la liste des mots de passe existants :
+        a.append(password_json)
+
+        #on ouvre le fichier all_passwords.json en mode écriture :
+        fichier = open("all_passwords.json", "w")
+
+        #on enregistre notre liste de tous les mots de passe avec celui qu'on a ajouté dans le fichier all_passwords.json :
+        json.dump(a, fichier) #a = ce que'on veut enregistrer, fichier = où on veut enregistrer.
+
+        #on ferme le fichier all_passwords.json :
+        fichier.close()
+
+        print("Le mot de passe a bien été enregistré !")
+    
+stock_and_check(password_json)
+
+    
 
 
 
