@@ -48,7 +48,7 @@ if len(checking())==0 :
 import hashlib
 
 #On hache le mot de passe avec SHA-256 :
-password_hashed = hashlib.sha256(password.encode())
+password_hashed = hashlib.sha256(password.encode()) #On utilise encode() car password est une chaîne de caractères, sha256 ne peut pas traiter une chaîne de cractères seulement des octets donc on utilise encode() pour convertir le texte en octets.
 
 #Pour rendre le resultat du hachage lisible on utiliser .hexadigest() :
 print("Le mot de passe haché est : ", password_hashed.hexdigest())
