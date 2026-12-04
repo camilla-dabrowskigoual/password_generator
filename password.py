@@ -44,8 +44,8 @@ if len(checking())==0 :
 
 #2E PARTIE : ON CRYPTE LE MOT DE PASSE
 
-#On importe la bibiliothèque hashlib :
-import hashlib
+#On importe la bibiliothèque hashlib (pour pouvoir utiliser des fonctions comme sha256()):
+import hashlib  
 
 #On hache le mot de passe avec SHA-256 :
 password_hashed = hashlib.sha256(password.encode()) #On utilise encode() car password est une chaîne de caractères, sha256 ne peut pas traiter une chaîne de cractères seulement des octets donc on utilise encode() pour convertir le texte en octets.
