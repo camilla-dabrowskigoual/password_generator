@@ -25,8 +25,12 @@ def checking(password) :
     if not ("0" in password or "1" in password or "2" in password or "3" in password or "4" in password or "5" in password or "6" in password or "7" in password or "8" in password or "9" in password):
         erreur.append("un chiffre")
 
-    #On vérifie que le mot de passe contient au moins un caractère spécial (!@#$%^&*) :
-    if not ("!" in password or "@" in password or "#" in password or "$" in password or "%" in password or "^" in password or "&" in password or "*" in password):
+    #On vérifie qu'il n'y a pas de caractères spéciaux indésirables :
+    if ("?" in password or "~" in password or "{" in password or "}" in password or "[" in password or "]" in password or "(" in password or ")" in password or "." in password or ";" in password or "-" in password or "_" in password or "," in password or "|" in password or "£" in password or "'" in password or "ç" in password or "=" in password):
+        erreur.append("un caractère spécial uniquement parmi cette liste : ! @ # $ % ^ & *")
+
+    #S'il n'y a pas de caractère spécial indésirable, on vérifie que le mot de passe contient au moins un caractère spécial parmi la liste souhaitée (!@#$%^&*) :
+    elif not ("!" in password or "@" in password or "#" in password or "$" in password or "%" in password or "^" in password or "&" in password or "*" in password):
         erreur.append("un caractère spécial (!@#$%^&*)")
 
     return(erreur)
